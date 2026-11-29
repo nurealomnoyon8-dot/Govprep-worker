@@ -10,7 +10,7 @@
 ZIP extract করে project folder-এ `wrangler.jsonc`, `src/`, `assets/`, `data/`, `index.html` দেখতে পাবে।
 
 ### 2. Wrangler deploy
-Node.js/npm-সহ কম্পিউটার বা GitHub Codespaces/Cloudflare-supported terminal-এ project folder খুলে চালাও:
+Node.js/npm-সহ কম্পিউটার বা GitHub Codespaces/Cloudflare-supported terminal-এ project folder খুলে চালাও
 
 ```bash
 npx wrangler login
