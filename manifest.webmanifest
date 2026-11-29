@@ -1,0 +1,26 @@
+{
+  "name": "GovPrep BD",
+  "short_name": "GovPrep BD",
+  "description": "Smart Preparation for Competitive Exams",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1E4DFF",
+  "background_color": "#F5F7FF",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

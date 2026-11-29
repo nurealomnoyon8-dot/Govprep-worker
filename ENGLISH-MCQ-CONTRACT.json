@@ -1,0 +1,20 @@
+{
+  "version": "V8",
+  "english_chapters": {
+    "Grammar Basics": 30,
+    "Parts of Speech": 30,
+    "Tense": 30,
+    "Voice": 30,
+    "Narration": 30,
+    "Vocabulary": 30,
+    "Articles": 30,
+    "Prepositions": 30,
+    "Subject-Verb Agreement": 30,
+    "Right Form of Verbs": 30,
+    "Sentence Transformation": 30,
+    "Tag Questions": 30,
+    "Idioms & Phrases": 30
+  },
+  "total_english_mcq": 390,
+  "ui": "Each English chapter shows its own MCQ count and launches only that chapter."
+}

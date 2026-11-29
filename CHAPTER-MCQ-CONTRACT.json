@@ -1,0 +1,14 @@
+{
+  "version": "V7",
+  "bangla_chapters": {
+    "বাংলা ব্যাকরণ": 50,
+    "সন্ধি": 50,
+    "সমাস": 50,
+    "কারক ও বিভক্তি": 50,
+    "শব্দ ও পদ": 50,
+    "বাংলা সাহিত্য": 50
+  },
+  "total_bangla_mcq": 300,
+  "chapter_mcq": "Each of 6 Bangla chapters has exactly 50 MCQs",
+  "ui": "Chapter Notes and MCQ buttons styled and MCQ button shows chapter count"
+}

@@ -1,0 +1,7 @@
+{
+  "total": 10000,
+  "unique_normalized_questions": 10000,
+  "min_per_chapter": 142,
+  "max_per_chapter": 350,
+  "legacy_questions_retained": 2248
+}

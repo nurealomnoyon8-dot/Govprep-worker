@@ -1,0 +1,12 @@
+{
+  "total": 10000,
+  "checks": {
+    "exact_duplicate_questions": 0,
+    "normalized_duplicate_questions": 0,
+    "duplicate_ids": 0,
+    "invalid_answer_indexes": 0,
+    "duplicate_options": 0,
+    "chapter_minimum_140": true,
+    "stray_practice_questions_rehomed": true
+  }
+}

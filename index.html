@@ -1,0 +1,427 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1E4DFF"><meta name="description" content="GovPrep BD — Smart Preparation for Competitive Exams"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg"><title>GovPrep BD</title><style>html,body{margin:0;background:#f5f7ff}#boot{min-height:100vh;display:grid;place-items:center;font:700 16px system-ui;color:#1e4dff}</style>
+<style id="govprep-v4-polish">
+:root{
+  --bg:#07101f;--surface:#121c31;--surface2:#172238;--line:#273552;
+  --text:#f4f7ff;--muted:#aeb8cc;--blue:#2f6bff;--blue2:#1e4dff;
+  --success:#22c55e;--danger:#ef4444;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,Poppins,Roboto,system-ui,-apple-system,"Noto Sans Bengali","Noto Sans",sans-serif}
+body{min-height:100vh}
+button,input{font:inherit}
+button{color:inherit}
+.app{min-height:100vh;background:var(--bg)}
+.top{
+  position:fixed;z-index:30;top:0;left:0;right:0;height:88px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px; padding-top:max(14px,env(safe-area-inset-top));
+  background:rgba(18,28,49,.97);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px)
+}
+.brand{border:0;background:transparent;display:flex;align-items:center;gap:14px;text-align:left;padding:0;min-width:0}
+.logo{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#2f6bff,#2454df);font-size:22px;font-weight:900}
+.brand b{display:block;font-size:24px;line-height:1.1;white-space:nowrap}
+.brand small{display:block;color:var(--muted);font-size:14px;margin-top:5px}
+.theme{width:52px;height:52px;border:1px solid #1d2941;border-radius:18px;background:#091225;font-size:25px}
+.pagewrap{max-width:760px;margin:0 auto;padding:112px 20px calc(112px + env(safe-area-inset-bottom))}
+.pagewrap h1,.pagewrap h2,.pagewrap h3,.pagewrap p{margin-top:0}
+.back{display:flex;align-items:center;gap:12px;margin:4px 0 22px}
+.back>button{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:25px;flex:0 0 auto}
+.back h2{margin:0;font-size:24px;line-height:1.2}
+.back small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+.subjectlist,.chapterlist,.saved,.results{display:grid;gap:14px}
+.subject,.chapter,.saveditem,.results>button{
+  width:100%;border:1px solid var(--line);border-radius:24px;background:var(--surface);
+  min-height:116px;padding:20px;display:flex;align-items:center;gap:16px;text-align:left;
+  box-shadow:0 8px 26px rgba(0,0,0,.12)
+}
+.subject .subicon{
+  width:68px;height:68px;border-radius:20px;display:grid;place-items:center;
+  background:#edf2ff;color:#172238;font-size:26px;font-weight:800;flex:0 0 auto
+}
+.subject>span:nth-child(2){min-width:0;flex:1}
+.subject b,.chapter b{display:block;font-size:20px;line-height:1.35}
+.subject small,.chapter small{display:block;color:var(--muted);font-size:14px;margin-top:5px}
+.subject>i,.chapter>i,.results>button>i{font-style:normal;color:#9ba8bf;font-size:22px}
+.miniProgress{height:5px;background:#26334c;border-radius:99px;overflow:hidden;margin-top:10px}
+.miniProgress i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.title{margin:26px 0 14px}
+.title h2{font-size:23px}
+.progressbox{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:20px}
+.progressbox small{display:block;color:var(--muted)}
+.progressbox b{display:block;margin-top:5px;font-size:18px}
+.progressbox strong{font-size:28px;color:#7ea0ff}
+.chapter{min-height:84px;border-radius:20px;padding:16px 18px}
+.chapter>span:first-child{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#24304a;color:#8da8ff;font-weight:800;flex:0 0 auto}
+.chapter>div{flex:1;min-width:0}
+.primary,.secondary{
+  border-radius:16px;padding:14px 18px;min-height:50px;border:1px solid transparent;
+  font-weight:800;cursor:pointer
+}
+.primary{background:linear-gradient(135deg,var(--blue),#416eff);color:white}
+.secondary{background:var(--surface);border-color:var(--line)}
+.wide{width:100%;margin-top:18px}
+.bottom{
+  position:fixed;z-index:35;left:0;right:0;bottom:0;height:86px;
+  padding:8px 12px max(8px,env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;
+  background:rgba(18,28,49,.98);border-top:1px solid var(--line);backdrop-filter:blur(14px)
+}
+.nav{border:0;background:transparent;border-radius:14px;color:#aeb8cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.nav span{font-size:22px;line-height:1}
+.nav small{font-size:12px}
+.nav.active{color:#3d6eff}
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 16px;height:56px;margin-bottom:16px}
+.search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:16px}
+.results>button{min-height:76px;padding:14px 16px;border-radius:18px}
+.results>button>span{font-size:20px}
+.results>button>div{flex:1;min-width:0}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;line-height:1.8}
+.note h1{font-size:27px;line-height:1.35;margin:12px 0}
+.note p{color:#dbe2f0;white-space:pre-line}
+.pill{display:inline-block;background:#1c2c53;color:#9fb8ff;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:800}
+.tip{margin-top:18px;padding:14px;border-radius:16px;background:#182b4a;display:grid;gap:5px}
+.empty,.about,.info{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center}
+.empty span{font-size:34px;display:block;margin-bottom:10px}
+.quizhead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.quizhead button{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.quizhead b{flex:1}
+.bar{height:6px;background:#26334c;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.qcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:14px}
+.qcard h1{font-size:22px;line-height:1.55;padding-right:44px}
+.star{position:absolute;right:16px;top:16px;border:0;background:transparent;font-size:28px}
+.options{display:grid;gap:10px}
+.option{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:15px;display:flex;align-items:center;gap:12px;text-align:left}
+.option>span{width:34px;height:34px;border-radius:10px;background:#24304a;display:grid;place-items:center;font-weight:800}
+.option.correct{border-color:#22c55e;background:rgba(34,197,94,.12)}
+.option.wrong{border-color:#ef4444;background:rgba(239,68,68,.10)}
+.explain{margin-top:14px;border-radius:18px;padding:15px;display:grid;gap:6px}
+.explain.good{background:rgba(34,197,94,.12)}
+.explain.bad{background:rgba(239,68,68,.12)}
+.quiznav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.result{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px}
+.result>div:first-child{font-size:42px}.score{font-size:64px;display:block;margin:12px}.score span{font-size:28px;color:var(--muted)}
+.resultgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:22px 0}
+.resultgrid>div{background:#18243b;border-radius:15px;padding:12px}
+.resultgrid b,.resultgrid small{display:block}.resultgrid small{color:var(--muted);margin-top:4px}
+@media(max-width:520px){
+  .top{height:82px;padding-left:16px;padding-right:16px}
+  .pagewrap{padding:104px 16px calc(108px + env(safe-area-inset-bottom))}
+  .brand b{font-size:22px}.logo{width:52px;height:52px}
+  .subject{min-height:108px;padding:17px}.subject .subicon{width:64px;height:64px}
+  .subject b{font-size:19px}
+}
+@media(min-width:760px){
+  .pagewrap{padding-left:24px;padding-right:24px}
+}
+
+/* V4 POLISH PASS — layout/typography refinements */
+:root{
+  --bn-font:"Noto Sans Bengali","Noto Sans",system-ui,-apple-system,sans-serif;
+}
+body{overflow-x:hidden}
+.pagewrap{
+  padding-top:124px;
+  padding-bottom:calc(132px + env(safe-area-inset-bottom));
+}
+.back{
+  margin-top:10px;
+  margin-bottom:26px;
+  align-items:flex-start;
+}
+.back>button{
+  margin-top:2px;
+}
+.back>div{
+  min-width:0;
+}
+.back h2{
+  line-height:1.28;
+}
+.back small{
+  line-height:1.6;
+  max-width:100%;
+}
+.subjectlist{gap:12px}
+.subject{
+  min-height:112px;
+  padding:17px 16px;
+  gap:14px;
+}
+.subject .subicon{
+  width:62px;height:62px;
+  border-radius:18px;
+  flex:0 0 62px;
+  line-height:1;
+  text-align:center;
+  overflow:visible;
+  font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",var(--bn-font);
+  font-size:25px;
+  font-weight:800;
+}
+.subject .subicon.blue,
+.subject .subicon.violet,
+.subject .subicon.green,
+.subject .subicon.orange,
+.subject .subicon.indigo,
+.subject .subicon.cyan{
+  display:grid;
+  place-items:center;
+}
+.subject>span:nth-child(2){
+  padding-top:1px;
+}
+.subject b{
+  font-family:var(--bn-font);
+  font-size:19px;
+  line-height:1.5;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.subject small{
+  line-height:1.45;
+}
+.miniProgress{
+  margin-top:9px;
+  height:4px;
+}
+.subject>i{
+  flex:0 0 auto;
+  line-height:1;
+}
+
+/* Home polish */
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:linear-gradient(135deg,#172a4d,#12213b);
+  box-shadow:0 12px 34px rgba(0,0,0,.14);
+  margin-bottom:14px;
+}
+.hero>div:first-child{min-width:0}
+.hero small{
+  color:#9fb8ff;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.hero h1{
+  margin:8px 0;
+  font-size:31px;
+  line-height:1.2;
+}
+.hero h1 em{font-style:normal;color:#78a0ff}
+.hero p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.55;
+}
+.heroemoji{
+  width:72px;height:72px;
+  flex:0 0 72px;
+  display:grid;place-items:center;
+  border-radius:22px;
+  background:rgba(255,255,255,.08);
+  font-size:38px;
+  line-height:1;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:0 0 24px;
+}
+.stats>div{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:20px;
+  padding:14px;
+  text-align:center;
+}
+.stats span{display:block;font-size:20px;line-height:1.1;margin-bottom:5px}
+.stats small{display:block;color:var(--muted);font-size:12px}
+.stats b{display:block;margin-top:3px;font-size:20px}
+.title{margin:24px 0 14px}
+.title h2{
+  font-family:var(--bn-font);
+  line-height:1.45;
+}
+.catgrid{display:grid;gap:10px}
+.cat{
+  width:100%;
+  min-height:74px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 15px;
+  border:1px solid var(--line);
+  border-radius:19px;
+  background:var(--surface);
+  text-align:left;
+}
+.catico{
+  width:46px;height:46px;
+  flex:0 0 46px;
+  display:grid;place-items:center;
+  border-radius:14px;
+  background:#edf2ff;
+  color:#172238;
+  font-size:23px;
+  line-height:1;
+  font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",var(--bn-font);
+}
+.cat>span:nth-child(2){min-width:0;flex:1}
+.cat b{
+  display:block;
+  font-family:var(--bn-font);
+  font-size:16px;
+  line-height:1.45;
+}
+.cat small{display:block;color:var(--muted);margin-top:3px}
+.cat>i{font-style:normal;color:#9ba8bf;font-size:21px}
+.cat.muted{opacity:.62}
+.quick{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:18px;
+  margin-bottom:30px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:linear-gradient(135deg,#172238,#13203a);
+}
+.quick>div{min-width:0}
+.quick small{color:#7ea0ff;font-weight:800;font-size:11px;letter-spacing:.08em}
+.quick h3{
+  margin:6px 0 4px;
+  font-size:19px;
+  font-family:var(--bn-font);
+}
+.quick p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.quick>button{
+  flex:0 0 auto;
+  border:0;
+  border-radius:14px;
+  background:var(--blue);
+  color:#fff;
+  padding:12px 14px;
+  font-weight:800;
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding-bottom:18px;
+}
+.row button{
+  min-height:48px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface);
+  font-weight:700;
+}
+
+/* Keep content clear of the fixed bottom nav */
+.pagewrap>.quick:last-of-type,
+.pagewrap>.row:last-child{margin-bottom:4px}
+.bottom{height:88px}
+.nav{min-height:60px}
+
+/* Better Bengali reading rhythm */
+.note,.empty,.info,.about,.setting,.result,
+.chapter b,.chapter small,.progressbox,
+.option,.explain{
+  font-family:var(--bn-font);
+}
+.note p{line-height:1.9}
+@media(max-width:520px){
+  .pagewrap{
+    padding-top:116px;
+    padding-left:14px;
+    padding-right:14px;
+    padding-bottom:calc(132px + env(safe-area-inset-bottom));
+  }
+  .back{margin-top:8px;margin-bottom:22px}
+  .back h2{font-size:22px}
+  .back small{font-size:13px}
+  .subject{min-height:106px;padding:15px 14px;border-radius:20px}
+  .subject .subicon{width:58px;height:58px;flex-basis:58px;border-radius:17px;font-size:23px}
+  .subject b{font-size:18px;line-height:1.5}
+  .hero{padding:20px;border-radius:22px}
+  .hero h1{font-size:27px}
+  .heroemoji{width:60px;height:60px;flex-basis:60px;font-size:31px}
+  .quick{align-items:flex-end;padding:17px;margin-bottom:28px}
+  .quick>button{padding:11px 12px}
+  .stats>div{padding:12px 8px}
+}
+
+
+.chapterAction{border:0!important;border-radius:12px!important;min-height:44px!important;padding:10px 12px!important;font-weight:800!important;font-size:12px!important;cursor:pointer!important;white-space:nowrap!important;box-shadow:none!important;color:#fff!important}
+.notesBtn{background:#33415f!important;border:1px solid #526486!important}
+.mcqBtn{background:linear-gradient(135deg,#2f6bff,#1e4dff)!important;border:1px solid #6d91ff!important}
+.chapterAction:active{transform:scale(.97)}
+@media(max-width:520px){.chapter{gap:9px!important;padding:14px!important}.chapterAction{font-size:11px!important;padding:9px 8px!important}.chapter>div{min-width:0}.chapter b{font-size:18px!important}.chapter small{font-size:12px!important}}
+</style>
+
+<style id="govprep-gemini-ai">
+.topactions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.ai-launch{height:48px;padding:0 14px;border:1px solid #3555a5;border-radius:16px;background:linear-gradient(135deg,#273f7b,#172d5b);color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+.ai-head{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.ai-back{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:25px}
+.ai-head>div{min-width:0;flex:1}
+.ai-head h2{font-size:21px;margin:0 0 4px}
+.ai-head small,.ai-foot{color:var(--muted);font-size:12px}
+.ai-online{font-size:11px;font-weight:900;color:#86efac;background:rgba(34,197,94,.12);padding:6px 9px;border-radius:99px}
+.ai-notice{border:1px solid var(--line);background:var(--surface);border-radius:15px;padding:12px 14px;color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:12px}
+.ai-chat{height:min(52vh,520px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:5px 2px 14px;scroll-behavior:smooth}
+.ai-message{max-width:88%;padding:12px 14px;border:1px solid var(--line);border-radius:17px;line-height:1.65;overflow-wrap:anywhere}
+.ai-message small{display:block;font-size:11px;font-weight:800;color:#9fb8ff;margin-bottom:5px}
+.ai-message.user{align-self:flex-end;background:#203c78;border-color:#3555a5}
+.ai-message.assistant{align-self:flex-start;background:var(--surface)}
+.ai-welcome{margin:auto;text-align:center;max-width:360px;padding:18px 8px}
+.ai-welcome>div{font-size:42px;margin-bottom:8px}
+.ai-welcome>b{font-size:19px}
+.ai-welcome p{color:var(--muted);font-size:13px;line-height:1.6}
+.ai-suggestions{display:grid;gap:8px;margin-top:16px}
+.ai-suggestions button{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:11px;color:var(--text);font-size:13px}
+.ai-compose{display:flex;align-items:flex-end;gap:9px;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.ai-compose textarea{flex:1;min-width:0;resize:vertical;max-height:130px;min-height:44px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:15px;line-height:1.5}
+.ai-send{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:22px;font-weight:900}
+.ai-send:disabled{opacity:.55}
+.ai-foot{text-align:center;margin:8px 0 0}
+@media(max-width:390px){.brand{gap:8px}.brand b{font-size:18px}.brand small{font-size:11px}.logo{width:44px;height:44px;border-radius:14px}.ai-launch{height:43px;padding:0 10px;font-size:12px}.theme{width:44px;height:44px}}
+</style>
+</head><body><div id="boot">GovPrep BD লোড হচ্ছে…</div><div id="app"></div><script src="./data/app.js?v=20260819final" defer onerror="window.__govprepDataLoadError=true"></script><script src="./assets/app.js?v=20261129gemini1" defer onerror="window.__govprepAppLoadError=true"></script><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+
+<script>
+(function(){
+  var boot=document.getElementById('boot');
+  function show(msg){
+    if(!boot)return;
+    boot.innerHTML='<div style="max-width:92%;padding:24px;text-align:center;line-height:1.7"><div style="font-size:34px">⚠️</div><b>GovPrep BD লোড হতে সমস্যা হচ্ছে</b><div style="margin-top:8px;font-weight:500;color:#aeb8cc">'+msg+'</div><button onclick="location.reload()" style="margin-top:16px;padding:12px 18px;border:0;border-radius:12px;background:#2f6bff;color:#fff;font-weight:800">আবার চেষ্টা করুন</button></div>';
+  }
+  window.addEventListener('error',function(e){
+    if(e && e.filename && /\\.js($|\\?)/.test(e.filename)) show('JavaScript ফাইল লোড বা চালু হয়নি। পেজটি আবার লোড করুন।');
+  });
+  window.addEventListener('unhandledrejection',function(){ show('অ্যাপের একটি অংশ চালু হতে পারেনি। পেজটি আবার লোড করুন।'); });
+  setTimeout(function(){
+    if(window.__govprepDataLoadError) show('প্রশ্নের data file পাওয়া যায়নি। Cloudflare deployment আবার করুন।');
+    else if(window.__govprepAppLoadError) show('অ্যাপের JavaScript পাওয়া যায়নি। Cloudflare deployment আবার করুন।');
+  },2500);
+})();
+</script>
+</body></html>
